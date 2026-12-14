@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Pra você, meu amor</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2a0f1c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Quicksand:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --vinho:#2a0f1c;
+    --vinho-claro:#4a1a2e;
+    --rosa:#f0a9b8;
+    --creme:#fff3ea;
+    --ambar:#f2b987;
+    --turquesa:#7cc4c4;
+    --serif:"Cormorant Garamond","Palatino Linotype",Georgia,serif;
+    --sans:"Quicksand","Trebuchet MS",system-ui,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:var(--sans);
+    color:var(--creme);
+    background:var(--vinho);
+    min-height:100vh;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  body.travado{overflow:hidden}
+
+  /* ---------- vídeo de fundo ---------- */
+  .fundo{position:fixed;inset:0;z-index:-2;background:var(--vinho) url("media/poster.jpg") center/cover}
+  .fundo video{width:100%;height:100%;object-fit:cover}
+  .veu{
+    position:fixed;inset:0;z-index:-1;
+    background:
+      radial-gradient(ellipse at 50% 0%,rgba(74,26,46,.35),transparent 60%),
+      linear-gradient(180deg,rgba(42,15,28,.62) 0%,rgba(42,15,28,.72) 55%,rgba(42,15,28,.88) 100%);
+  }
+
+  /* ---------- tela de entrada ---------- */
+  #entrada{
+    position:fixed;inset:0;z-index:50;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    gap:1.4rem;text-align:center;padding:2rem;
+    background:rgba(42,15,28,.55);
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    transition:opacity 1.4s ease,visibility 1.4s;
+  }
+  #entrada.sumiu{opacity:0;visibility:hidden}
+  #entrada p{font-family:var(--serif);font-style:italic;font-size:clamp(1.3rem,4.5vw,1.8rem);color:var(--creme);max-width:18ch;line-height:1.25}
+  #abrir{
+    all:unset;cursor:pointer;
+    width:104px;height:104px;border-radius:50%;
+    display:grid;place-items:center;
+    background:radial-gradient(circle at 35% 30%,#ffc2cf,#e0607e 70%);
+    box-shadow:0 0 0 0 rgba(240,169,184,.6);
+    animation:pulsar 2.2s ease-out infinite;
+    transition:transform .2s;
+  }
+  #abrir:hover{transform:scale(1.06)}
+  #abrir:focus-visible{outline:3px solid var(--creme);outline-offset:6px}
+  #abrir svg{width:46px;height:46px;fill:#fff}
+  #entrada small{font-size:.85rem;opacity:.75;letter-spacing:.04em}
+  @keyframes pulsar{
+    0%{box-shadow:0 0 0 0 rgba(240,169,184,.55)}
+    80%,100%{box-shadow:0 0 0 38px rgba(240,169,184,0)}
+  }
+
+  /* ---------- hero ---------- */
+  .hero{
+    min-height:100vh;min-height:100svh;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;padding:2rem 1.5rem;
+  }
+  .hero h1{
+    font-family:var(--serif);font-weight:400;font-style:italic;
+    font-size:clamp(3rem,13vw,8rem);line-height:.95;
+    letter-spacing:-.01em;
+    text-shadow:0 4px 40px rgba(0,0,0,.45);
+  }
+  .hero p{
+    margin-top:1.6rem;max-width:30ch;
+    font-size:clamp(1rem,3.6vw,1.2rem);line-height:1.6;opacity:.9;
+  }
+  .rolar{
+    margin-top:3rem;display:flex;flex-direction:column;align-items:center;gap:.5rem;
+    font-size:.85rem;opacity:.7;
+  }
+  .rolar span{display:block;width:1px;height:46px;background:linear-gradient(var(--creme),transparent);animation:descer 2s ease-in-out infinite}
+  @keyframes descer{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+  /* ---------- galeria ---------- */
+  .galeria{max-width:1100px;margin:0 auto;padding:2rem 1.25rem 4rem}
+  .galeria h2{
+    font-family:var(--serif);font-weight:400;font-style:italic;
+    font-size:clamp(2rem,7vw,3.2rem);text-align:center;margin-bottom:2.5rem;
+  }
+  .mural{column-count:1;column-gap:1.4rem}
+  @media(min-width:620px){.mural{column-count:2}}
+  @media(min-width:960px){.mural{column-count:3}}
+  .foto{
+    break-inside:avoid;margin:0 0 1.4rem;
+    background:var(--creme);padding:10px 10px 10px;border-radius:4px;
+    box-shadow:0 14px 40px rgba(0,0,0,.45);
+    cursor:zoom-in;
+    transform:rotate(var(--giro,0deg));
+    opacity:0;translate:0 24px;
+    transition:opacity .9s ease,translate .9s ease,transform .3s ease;
+  }
+  .foto.visivel{opacity:1;translate:0 0}
+  .foto:hover{transform:rotate(0deg) scale(1.02)}
+  .foto img{display:block;width:100%;height:auto;border-radius:2px}
+  .foto:focus-visible{outline:3px solid var(--rosa);outline-offset:4px}
+  .foto:nth-child(3n+1){--giro:-1.6deg}
+  .foto:nth-child(3n+2){--giro:1.2deg}
+  .foto:nth-child(3n){--giro:-.6deg}
+
+  /* ---------- mensagem final ---------- */
+  .carta{
+    min-height:100vh;min-height:100svh;
+    display:flex;align-items:center;justify-content:center;
+    padding:5rem 1.5rem;position:relative;overflow:hidden;
+  }
+  .papel{
+    position:relative;z-index:2;
+    max-width:36rem;width:100%;
+    padding:clamp(2rem,6vw,3.5rem) clamp(1.5rem,6vw,3.5rem);
+    background:linear-gradient(160deg,rgba(255,243,234,.96),rgba(255,228,222,.94));
+    color:#4a1a2e;border-radius:6px;
+    box-shadow:0 30px 80px rgba(0,0,0,.55);
+    font-family:var(--serif);font-size:clamp(1.25rem,4.6vw,1.6rem);line-height:1.5;
+  }
+  .papel .titulo{font-style:italic;font-weight:600;font-size:1.25em;margin-bottom:1rem;color:#9c2a4d}
+  .papel p{margin-bottom:1rem}
+  .papel .fim{font-style:italic;font-weight:600;color:#9c2a4d;margin:1.4rem 0 0;font-size:1.15em}
+  .linha{opacity:0;translate:0 12px;transition:opacity 1.2s ease,translate 1.2s ease}
+  .linha.visivel{opacity:1;translate:0 0}
+
+  .coracao{
+    position:absolute;bottom:-40px;z-index:1;
+    color:var(--rosa);opacity:0;
+    animation:subir linear infinite;
+    pointer-events:none;
+  }
+  @keyframes subir{
+    0%{transform:translateY(0) rotate(0);opacity:0}
+    12%{opacity:.8}
+    100%{transform:translateY(-110vh) rotate(25deg);opacity:0}
+  }
+
+  /* ---------- botão de música ---------- */
+  #som{
+    all:unset;cursor:pointer;position:fixed;z-index:40;
+    right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));
+    width:48px;height:48px;border-radius:50%;
+    display:grid;place-items:center;
+    background:rgba(42,15,28,.7);border:1px solid rgba(255,243,234,.35);
+    backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  }
+  #som:focus-visible{outline:3px solid var(--rosa);outline-offset:3px}
+  #som svg{width:22px;height:22px;fill:var(--creme)}
+  #som .mudo{display:none}
+  #som.mutado .toca{display:none}
+  #som.mutado .mudo{display:block}
+
+  /* ---------- foto ampliada ---------- */
+  #ampliada{
+    position:fixed;inset:0;z-index:60;display:none;
+    align-items:center;justify-content:center;padding:1.2rem;
+    background:rgba(20,6,12,.92);cursor:zoom-out;
+  }
+  #ampliada.aberta{display:flex}
+  #ampliada img{max-width:100%;max-height:100%;border-radius:4px;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+    .foto,.linha{opacity:1;translate:0 0}
+  }
+</style>
+</head>
+<body class="travado">
+
+  <div class="fundo">
+    <video id="video" autoplay muted loop playsinline poster="media/poster.jpg">
+      <source src="media/fundo.mp4" type="video/mp4">
+    </video>
+  </div>
+  <div class="veu"></div>
+
+  <!-- entrada: o toque libera a música -->
+  <div id="entrada">
+    <p>Tenho uma surpresa pra você, meu amor</p>
+    <button id="abrir" aria-label="Abrir a surpresa">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 2.6 5 6 5c2 0 3.4 1.1 4 2.2h4C14.600 6.100 16 5 18 5c3.400 0 5.100 3.400 3.600 6.800C19.500 16.400 12 21 12 21z"/></svg>
+    </button>
+    <small>Toque no coração</small>
+  </div>
+
+  <main>
+    <section class="hero">
+      <h1>Pra você,<br>meu amor</h1>
+      <p>Um cantinho só nosso, feito com tudo o que eu sinto por você.</p>
+      <div class="rolar">Role pra baixo<span></span></div>
+    </section>
+
+    <section class="galeria">
+      <h2>Os nossos momentos</h2>
+      <div class="mural" id="mural"></div>
+    </section>
+
+    <section class="carta" id="carta">
+      <div class="papel">
+        <p class="titulo linha">Minha bebê,</p>
+        <p class="linha">eu só quero te dizer que eu te amo muito, meu amor.</p>
+        <p class="linha">Todos esses momentos são muito especiais pra mim, e eu gosto muito de estar com você: de sentir o seu abraço, o seu beijo, o seu toque, de você apertando a minha bochecha, espremendo as minhas espinhas e cravos…</p>
+        <p class="linha">Tudo isso faz o nosso relacionamento ser algo leve.</p>
+        <p class="fim linha">E eu te quero pra sempre. ♥</p>
+      </div>
+    </section>
+  </main>
+
+  <button id="som" aria-label="Pausar ou tocar a música" title="Música">
+    <svg class="toca" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3v11.600A4 4 0 1 0 11 18V8h6V3z"/></svg>
+    <svg class="mudo" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.500 12A4.500 4.500 0 0 0 14 8v2.200l2.400 2.400c.1-.2.100-.4.100-.6zM19 12c0 .9-.2 1.800-.5 2.600l1.500 1.500A9 9 0 0 0 21 12a9 9 0 0 0-7-8.800v2.100c2.900.9 5 3.500 5 6.700zM4.300 3 3 4.300 7.700 9H3v6h4l5 5v-6.700l4.300 4.300c-.7.500-1.400.9-2.300 1.200v2.100c1.400-.3 2.600-1 3.700-1.800l2 2 1.300-1.300L4.300 3zM12 4 9.900 6.100 12 8.200V4z"/></svg>
+  </button>
+
+  <div id="ampliada" role="dialog" aria-label="Foto ampliada"><img alt=""></div>
+
+  <audio id="musica" src="media/musica.mp3" loop preload="auto"></audio>
+
+<script>
+(function(){
+  var fotos = [
+    "fotos/f09.jpg","fotos/f02.jpg","fotos/f14.jpg","fotos/f12.jpg","fotos/f03.jpg",
+    "fotos/f10.jpg","fotos/f04.jpg","fotos/f15.jpg","fotos/f08.jpg","fotos/f06.jpg",
+    "fotos/f16.jpg","fotos/f13.jpg","fotos/f07.jpg","fotos/f11.jpg","fotos/f05.jpg","fotos/f01.jpg"
+  ];
+
+  var mural = document.getElementById("mural");
+  var ampliada = document.getElementById("ampliada");
+  var imgGrande = ampliada.querySelector("img");
+
+  fotos.forEach(function(src, i){
+    var f = document.createElement("figure");
+    f.className = "foto";
+    f.tabIndex = 0;
+    var im = new Image();
+    im.src = src; im.loading = "lazy"; im.alt = "Foto nossa " + (i+1);
+    f.appendChild(im);
+    function abrir(){ imgGrande.src = src; ampliada.classList.add("aberta"); }
+    f.addEventListener("click", abrir);
+    f.addEventListener("keydown", function(e){ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); abrir(); } });
+    mural.appendChild(f);
+  });
+  ampliada.addEventListener("click", function(){ ampliada.classList.remove("aberta"); });
+  document.addEventListener("keydown", function(e){ if(e.key==="Escape") ampliada.classList.remove("aberta"); });
+
+  // aparecer ao rolar
+  var io = "IntersectionObserver" in window ? new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(e.isIntersecting){
+        var el = e.target;
+        var atraso = el.classList.contains("linha") ? (parseInt(el.dataset.n||0,10)*700) : 0;
+        setTimeout(function(){ el.classList.add("visivel"); }, atraso);
+        io.unobserve(el);
+      }
+    });
+  }, {threshold:.15}) : null;
+
+  document.querySelectorAll(".linha").forEach(function(l,i){ l.dataset.n = i; });
+  document.querySelectorAll(".foto,.linha").forEach(function(el){
+    if(io) io.observe(el); else el.classList.add("visivel");
+  });
+
+  // corações subindo na carta
+  var carta = document.getElementById("carta");
+  function coracao(){
+    var c = document.createElement("span");
+    c.className = "coracao";
+    c.textContent = "♥";
+    c.style.left = Math.random()*100 + "%";
+    c.style.fontSize = (14 + Math.random()*26) + "px";
+    var dur = 7 + Math.random()*6;
+    c.style.animationDuration = dur + "s";
+    carta.appendChild(c);
+    setTimeout(function(){ c.remove(); }, dur*1000);
+  }
+  var cartaVisivel = false;
+  if("IntersectionObserver" in window){
+    new IntersectionObserver(function(es){ cartaVisivel = es[0].isIntersecting; }, {threshold:.2}).observe(carta);
+  } else { cartaVisivel = true; }
+  setInterval(function(){ if(cartaVisivel) coracao(); }, 700);
+
+  // música: só toca depois do toque (regra dos navegadores)
+  var audio = document.getElementById("musica");
+  var botaoSom = document.getElementById("som");
+  var entrada = document.getElementById("entrada");
+  var video = document.getElementById("video");
+
+  function atualizaBotao(){ botaoSom.classList.toggle("mutado", audio.paused); }
+  audio.addEventListener("play", atualizaBotao);
+  audio.addEventListener("pause", atualizaBotao);
+
+  document.getElementById("abrir").addEventListener("click", function(){
+    audio.volume = 0.85;
+    var p = audio.play();
+    if(p && p.catch) p.catch(function(){ atualizaBotao(); });
+    if(video.paused){ video.play().catch(function(){}); }
+    entrada.classList.add("sumiu");
+    document.body.classList.remove("travado");
+    window.scrollTo(0,0);
+  });
+
+  botaoSom.addEventListener("click", function(){
+    if(audio.paused){ audio.play().catch(function(){}); } else { audio.pause(); }
+  });
+  atualizaBotao();
+})();
+</script>
+</body>
+</html>
